@@ -6,9 +6,10 @@ How to use (delete this comment from the finished file)
 - For [CHOOSE ONE], keep exactly one of the listed options (A, B, C) and delete the "[CHOOSE ONE]" line and the letters.
 - Keep text outside [ ] as written, as long as it applies to the target.
 - After filling in, stay under 200 lines (the per-file guideline Claude Code gives). Codex stops reading once the combined size of the AGENTS.md files it loads exceeds 32 KiB (files under `~/.codex/` and in subdirectories count toward the total). Put procedures and detailed specs under docs/ and write only their location here.
+- Under "Layout", write only what reading the code does not reveal (Claude reads the code, so it does not need a description of each folder). Do not list folders whose role is clear from their name.
 - Write rules as checkable actions. Example: not "test carefully" but "run npm test before committing".
 - When there are several stacks (such as frontend and backend), list the commands per stack. For something that does not exist yet (such as tests), keep the line and write "not set up yet" (so the AI does not search for a command that does not exist).
-- For rules that must never be broken (secret files, no push, etc.), also block them with permission settings or hooks, not only with text here (use the templates under `templates/agent-settings/`).
+- For rules that must never be broken (secret files, no push, etc.), also block them with permission settings or hooks, not only with text here (use the templates under `templates/agent-settings/`). claude.ai project threads that run in the cloud do not read these settings, so for repositories that threads work on, also protect the branches you must keep safe with GitHub branch protection.
 -->
 
 # [Project name]
@@ -24,9 +25,10 @@ How to use (delete this comment from the finished file)
 - [If the execution environment is fixed. e.g. Locally, run commands inside the Dev Container (check that you are inside by the presence of the file `/.dockerenv`). If you are outside, report it instead of running them. In cloud runs, run them in that environment as is.]
 
 ## Layout
-- `[e.g. src/api/]`: [role]
-- `[e.g. docs/]`: [specs to read before working]
+- `[e.g. docs/spec/]`: [specs to read before working]
 - `[e.g. docs/context.md]`: [background, terms, and design decisions. Read before work that touches design.]
+- [Folders whose role is not clear from their name, if any. e.g. `lib2/` is a compatibility layer for the old API. Do not use it from new code.]
+- [Things the code does not reference but that matter, if any. e.g. Payments are handled by the API in the separate repository `[org/payments]`.]
 - [Outdated documents not to rely on, if any. e.g. The layout diagram in `README.md` is outdated; do not rely on it.]
 
 ## Policies
