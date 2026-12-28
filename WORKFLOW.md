@@ -22,7 +22,7 @@
 
 | 項目 | 聞くこと |
 |---|---|
-| 使う AI と環境 | Claude Code（クラウド／ローカル）、Codex、その他。実行環境（Dev Container など） |
+| 使う AI と環境 | Claude Code（ローカル／クラウドセッション／claude.ai プロジェクトのスレッド）、Codex、その他。実行環境（Dev Container など） |
 | 言語（リポジトリ用のみ） | AGENTS.md を日本語で書くか、英語で書くか（下の「言語の選び方」） |
 | Git 運用（リポジトリ用のみ） | テンプレートの A・B・C のどれにするか |
 | 確認の要・不要 | 確認してから行う操作、確認せずに行ってよい操作 |
@@ -45,7 +45,7 @@
 | `docs/progress.md` | 作業が複数回の会話や複数日にまたがるとき | `templates/repo-docs/progress-template.md` |
 | `docs/troubleshooting.md` | 環境やビルドでつまずきやすいとき。空の雛形だけ置いて、使いながら育てる | `templates/repo-docs/troubleshooting-template.md` |
 | claude.ai の2欄 | claude.ai プロジェクトで進めるとき | `templates/claude-ai/project-template.md` |
-| `.claude/settings.json` と `.claude/hooks/` | Claude Code を使い、仕組みでも止めたい操作があるとき | `templates/agent-settings/claude-code-settings-template.md` |
+| `.claude/settings.json` と `.claude/hooks/` | Claude Code を使い、仕組みでも止めたい操作があるとき。クラウドで動く claude.ai プロジェクトのスレッドには効かない（テンプレートの「限界」） | `templates/agent-settings/claude-code-settings-template.md` |
 | `.codex/rules/` | Codex を使い、仕組みでも止めたい操作があるとき | `templates/agent-settings/codex-rules-template.md` |
 
 - 使わないファイルは作らない（読まれるたびにトークンを使い、古くなると誤った指示になるため）。
@@ -78,6 +78,7 @@ claude.ai 用の文を作るとき：
 ## 7. 渡す
 - claude.ai に貼る文：スレッドにファイルを添付し、貼る場所を伝える。
 - 権限設定・フック：どの操作を、どの設定で止めるかと、止めきれない場合（テンプレートの「限界」）を伝える。
+- クラウドで動く claude.ai プロジェクトのスレッドに作業させるリポジトリ：権限設定やフックの有無にかかわらず、守りたいブランチを GitHub のブランチ保護で守るよう伝える（スレッドはリポジトリの権限設定とフックを読まないため）。claude.ai に貼る文だけで GitHub を使わない対象では要らない。
 - リポジトリに置くファイル：ユーザーに確認してから、対象リポジトリへの PR にする。PR にしない場合はファイルで渡す。
 - 渡すときに伝えること：作ったファイルと置き場所、テンプレートから変えた点と理由、レビューの結果、未決事項。
 
